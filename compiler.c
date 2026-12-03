@@ -2,6 +2,25 @@
 #include "scanner.h"
 #include <stdio.h>
 
+typedef struct {
+  Token curr;
+  Token prev;
+} Parser;
+
+// global var to save having to pass this state around between functions
+Parser parser;
+
+static void advance() {
+  parser.prev = parser.curr;
+
+  for (;;) {
+    parser.curr = scanToken();
+    if (parser.curr.type != TOKEN_ERROR) break;
+
+    // TODO handle token error
+  }
+}
+
 // e.g. running on "print 1 + 2;" gives
 //    1 31 'print'
 //    | 21 '1'
